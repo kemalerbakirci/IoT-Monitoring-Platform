@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Information -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Page Title and Description -->
+    <title>IoT Monitoring Platform</title>
+    <meta name="description" content="A comprehensive platform for monitoring IoT devices and visualizing real-time telemetry data" />
+    
+    <!-- Favicon (you can add your own icon file later) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Additional Meta Tags for SEO and Social Sharing -->
+    <meta name="author" content="IoT Platform Team" />
+    <meta name="keywords" content="IoT, monitoring, telemetry, sensors, real-time, dashboard" />
+    
+    <!-- Open Graph Meta Tags (for social media sharing) -->
+    <meta property="og:title" content="IoT Monitoring Platform" />
+    <meta property="og:description" content="Monitor your IoT devices and visualize real-time sensor data" />
+    <meta property="og:type" content="website" />
+    
+    <!-- Preload Important Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- Custom CSS Variables -->
+    <style>
+        :root {
+            --primary-color: #4facfe;
+            --secondary-color: #00f2fe;
+            --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --text-color: #2d3748;
+            --text-secondary: #718096;
+        }
+        
+        /* Prevent flash of unstyled content */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--background-gradient);
+            min-height: 100vh;
+        }
+        
+        /* Loading animation for initial page load */
+        .initial-loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: var(--background-gradient);
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Hide loading once React takes over */
+        #root:not(:empty) ~ .initial-loading {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main React Application Mount Point -->
+    <!-- This is where our React app will be rendered -->
+    <div id="root"></div>
+    
+    <!-- Fallback Loading Message -->
+    <!-- Shown while React app is loading -->
+    <div class="initial-loading">
+        <div class="loading-spinner"></div>
+        <span>Loading IoT Monitoring Platform...</span>
+    </div>
+    
+    <!-- No JavaScript Fallback -->
+    <noscript>
+        <div style="
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            padding: 2rem;
+        ">
+            <div>
+                <h1>🌐 IoT Monitoring Platform</h1>
+                <p>This application requires JavaScript to function properly.</p>
+                <p>Please enable JavaScript in your browser and refresh the page.</p>
+            </div>
+        </div>
+    </noscript>
+    
+    <!-- React Application Script -->
+    <!-- Vite will automatically inject the script tag here during build -->
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

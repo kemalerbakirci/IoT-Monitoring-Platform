@@ -1,0 +1,19 @@
+# FastAPI framework and server
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+python-dotenv>=1.0.0
+
+# MQTT client
+paho-mqtt>=2.0.0
+
+# WebSocket support
+websockets>=11.0.0
+
+# Testing
+pytest>=7.0.0
+httpx>=0.24.0  # for async testing
+pytest-asyncio>=0.21.0

@@ -1,0 +1,130 @@
+# Docker Compose configuration for IoT Monitoring Platform
+# This file defines and orchestrates all services needed to run the complete application
+# It includes: PostgreSQL database, FastAPI backend, React frontend, and an MQTT broker
+version: '3.8'
+
+services:
+  # PostgreSQL Database Service
+  # This is where all device information and telemetry data is stored
+  database:
+    image: postgres:13
+    # Name the container for easy identification
+    container_name: iot-database
+    # Environment variables to configure PostgreSQL
+    environment:
+      # Database name that our application will use
+      POSTGRES_DB: ${DB_NAME:-iot_platform}
+      # Username for database access
+      POSTGRES_USER: ${DB_USER:-iot_user}
+      # Password for database access (in production, use secrets!)
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-iot_password}
+      # Timezone configuration
+      TZ: UTC
+    # Make database data persistent by mounting a volume
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # Expose PostgreSQL port for database connections
+    ports:
+      - "5432:5432"
+    # Health check to ensure database is ready before starting other services
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "iot_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Restart policy - always restart if container stops
+    restart: unless-stopped
+
+  # MQTT Broker Service
+  # This handles communication with IoT devices
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    container_name: iot-mqtt-broker
+    # Mount configuration file for MQTT broker
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    # Expose MQTT ports
+    ports:
+      - "1883:1883"  # MQTT port
+      - "9001:9001"  # WebSocket port for MQTT
+    restart: unless-stopped
+
+  # Backend API Service
+  # This is our FastAPI application that handles all business logic
+  backend:
+    # Build the backend from our local Dockerfile
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: iot-backend
+    # Load environment variables from configuration file
+    env_file:
+      - ./backend/configure.env
+    # Environment variables can also be set directly here (they override env_file)
+    environment:
+      # Database connection details
+      DB_HOST: database
+      DB_NAME: ${DB_NAME:-iot_platform}
+      DB_USER: ${DB_USER:-iot_user}
+      DB_PASSWORD: ${DB_PASSWORD:-iot_password}
+      DB_PORT: ${DB_PORT:-5432}
+      # MQTT configuration
+      MQTT_BROKER: mqtt-broker
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_TOPIC: ${MQTT_TOPIC:-iot/telemetry}
+    # Expose the API port
+    ports:
+      - "8000:8000"
+    # Wait for database and MQTT broker to be ready before starting
+    depends_on:
+      database:
+        condition: service_healthy
+      mqtt-broker:
+        condition: service_started
+    # Mount code for development (remove in production)
+    volumes:
+      - ./backend/app:/app/app
+    # Restart policy
+    restart: unless-stopped
+    # Health check to ensure API is responding
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Frontend Web Application Service
+  # This serves our React application
+  frontend:
+    # Build the frontend from our local setup
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: iot-frontend
+    # Environment variables for frontend
+    environment:
+      # Tell React where to find the backend API
+      VITE_API_BASE_URL: http://localhost:8000
+      # WebSocket URL for real-time updates
+      VITE_WS_URL: ws://localhost:8000
+    # Expose the web application port
+    ports:
+      - "3000:80"
+    # Wait for backend to be ready
+    depends_on:
+      backend:
+        condition: service_healthy
+    # Restart policy
+    restart: unless-stopped
+
+# Named volumes for persistent data storage
+volumes:
+  # PostgreSQL data will be stored here and persist between container restarts
+  postgres_data:
+    driver: local
+
+# Network configuration (optional - Docker Compose creates a default network)
+networks:
+  default:
+    # Give our network a meaningful name
+    name: iot-platform-network

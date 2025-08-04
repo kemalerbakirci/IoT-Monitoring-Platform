@@ -1,0 +1,273 @@
+# IoT Monitoring Platform - Git Ignore File
+# ==========================================
+# This file tells Git which files to ignore and NOT push to repositories
+# Critical for security - prevents accidental exposure of secrets
+
+# ============================================
+# 🔒 SECURITY - Never commit these files!
+# ============================================
+
+# Environment files with secrets
+.env
+.env.local
+.env.production
+.env.staging
+backend/configure.env
+frontend/.env
+frontend/.env.local
+
+# SSL/TLS Certificates and Private Keys
+*.key
+*.crt
+*.pem
+*.p12
+*.pfx
+certs/
+ssl/
+
+# Database files (if using local SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker secrets
+docker-secrets/
+secrets/
+
+# Cloud provider configs
+.aws/
+.gcp/
+gcloud/
+azure/
+
+# ============================================
+# 🐳 Docker & Container Files
+# ============================================
+
+# Docker override files
+docker-compose.override.yml
+docker-compose.prod.yml  # if it contains real passwords
+docker-compose.local.yml
+
+# Docker volumes (local data)
+postgres_data/
+mysql_data/
+mongodb_data/
+redis_data/
+
+# ============================================
+# 📦 Dependencies & Build Files
+# ============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.env
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+*.tar.gz
+
+# Build outputs
+frontend/dist/
+frontend/build/
+backend/dist/
+backend/build/
+
+# ============================================
+# 🛠️ Development & IDE Files
+# ============================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Python testing
+.coverage
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# ============================================
+# 📝 Logs & Temporary Files
+# ============================================
+
+# Log files
+*.log
+logs/
+log/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Temporary files
+.tmp/
+tmp/
+*.tmp
+*.temp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================
+# 🗃️ Backup & Data Files
+# ============================================
+
+# Database backups
+*.sql
+*.dump
+backups/
+backup/
+
+# Data files
+data/
+uploads/
+media/
+
+# ============================================
+# 🔧 Configuration & Cache
+# ============================================
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Cache directories
+.cache/
+.parcel-cache/
+
+# ESLint cache
+.eslintcache
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# ============================================
+# ☁️ Deployment & Production
+# ============================================
+
+# Production deployment files
+deploy/
+deployment/
+k8s-secrets/
+terraform.tfstate
+terraform.tfstate.backup
+.terraform/
+
+# Monitoring and metrics
+prometheus_data/
+grafana_data/
+
+# ============================================
+# 🧪 Testing
+# ============================================
+
+# Test coverage
+coverage/
+.nyc_output
+
+# Test results
+test-results/
+test-reports/
+
+# ============================================
+# 📊 Analytics & Monitoring
+# ============================================
+
+# Application insights
+ApplicationInsights.config
+
+# Performance monitoring
+newrelic.ini
+
+# ============================================
+# 🎯 IMPORTANT REMINDERS
+# ============================================
+
+# If you accidentally committed secrets:
+# 1. Remove them from the repository history
+# 2. Change all exposed passwords/keys immediately
+# 3. Use tools like git-filter-branch or BFG Repo-Cleaner
+
+# For production deployments:
+# 1. Use environment variables
+# 2. Use Docker secrets
+# 3. Use cloud provider secret managers (AWS Secrets Manager, etc.)
+# 4. Never hardcode credentials in code or Dockerfiles
