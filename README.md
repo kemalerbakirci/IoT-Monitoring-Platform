@@ -26,7 +26,15 @@ A comprehensive real-time IoT monitoring platform built with FastAPI, React, Pos
 - **Production Ready**: Nginx reverse proxy and optimized builds
 - **Health Monitoring**: Built-in health checks for all services
 
-## 📋 Prerequisites
+## � Screenshots
+
+### Application Dashboard
+![IoT Monitoring Platform Dashboard](assets/Screenshot%202025-08-04%20at%2020.32.25.png)
+
+### Device Management Interface
+![Device Management](assets/Screenshot%202025-08-04%20at%2020.32.46.png)
+
+## �📋 Prerequisites
 
 Before running this project, make sure you have installed:
 
