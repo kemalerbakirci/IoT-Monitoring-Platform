@@ -1650,12 +1650,7 @@ If you have ideas about what might be causing the issue or how to fix it.
 
 ### Security Issues
 
-**DO NOT** open public issues for security vulnerabilities. Instead:
-
-1. Email security@iot-platform.org
-2. Include detailed description
-3. Provide steps to reproduce
-4. Allow 90 days for fix before public disclosure
+**DO NOT** open public issues for security vulnerabilities.
 
 ## 💡 Feature Requests
 
